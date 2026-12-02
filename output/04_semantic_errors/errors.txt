@@ -1,0 +1,23 @@
+Semantic error (line 14): function 'noReturn' must end with a return statement (return type 'int')
+Semantic error (line 19): function 'check' must return 'bool' but the returned expression has type 'int'
+Semantic error (line 28): redeclaration of 'a' in the same scope (already declared as a variable on line 23)
+Semantic error (line 29): cannot assign a 'float' value to 'int' variable 'a' without an explicit cast
+Semantic error (line 32): type mismatch: cannot assign a value of type 'int' to 'bool' variable 'b'
+Semantic error (line 33): operator '*' cannot be applied to operands of type 'bool' and 'int'
+Semantic error (line 34): operator '+' cannot be applied to operands of type 'char' and 'int'
+Semantic error (line 35): operator '%' requires int operands, but got 'int' and 'float'
+Semantic error (line 36): operator '&&' requires bool operands, but got 'int' and 'bool'
+Semantic error (line 37): assignment to undeclared variable 'undefinedVar'
+Semantic error (line 38): cannot assign to constant 'MAX'
+Semantic error (line 40): function 'square' expects 1 argument(s) but 2 were given
+Semantic error (line 41): argument 1 of call to 'square': expected 'int' but got 'bool'
+Semantic error (line 42): cannot assign a 'float' value to 'int' variable 'a' without an explicit cast
+Semantic error (line 43): call to undeclared function 'unknown'
+Semantic error (line 44): 'a' is a variable of type 'int', not a function
+Semantic error (line 46): condition of 'if' must be of type bool, but has type 'int'
+Semantic warning (line 47): variable 'inner' is declared but never used
+Semantic error (line 49): undeclared identifier 'inner'
+Semantic error (line 54): undeclared identifier 'i'
+Semantic error (line 56): function 'main' must return 'int' but the returned expression has type 'float' (an explicit (int) cast is required)
+
+20 error(s), 1 warning(s)

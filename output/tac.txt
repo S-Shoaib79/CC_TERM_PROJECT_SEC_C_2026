@@ -1,0 +1,223 @@
+Three-address code:
+
+   0:      LIMIT = 10
+   1:      rate = 2.5
+   2:      grade = 'A'
+   3:      verbose = true
+   4:  func_begin factorial, 1
+   5:      t1 = n <= 1
+   6:      ifFalse t1 goto L1
+   7:      return 1
+   8:  L1:
+   9:      t2 = n - 1
+  10:      param t2
+  11:      t3 = call factorial, 1
+  12:      t4 = n * t3
+  13:      return t4
+  14:  func_end factorial
+
+  15:  func_begin average, 2
+  16:      result = 0.0
+  17:      t5 = count != 0
+  18:      ifFalse t5 goto L2
+  19:      t6 = (float) total
+  20:      t7 = (float) count
+  21:      result = t6 / t7
+  22:  L2:
+  23:      return result
+  24:  func_end average
+
+  25:  func_begin isEven, 1
+  26:      t8 = x % 2
+  27:      t9 = t8 == 0
+  28:      return t9
+  29:  func_end isEven
+
+  30:  func_begin classify, 1
+  31:      t10 = score >= 90
+  32:      ifFalse t10 goto L3
+  33:      return 'A'
+  34:  L3:
+  35:      t11 = score >= 75
+  36:      ifFalse t11 goto L5
+  37:      return 'B'
+  38:  L5:
+  39:      t12 = score >= 50
+  40:      ifFalse t12 goto L7
+  41:      return 'C'
+  42:  L7:
+  43:      return 'F'
+  44:  L8:
+  45:  L6:
+  46:  L4:
+  47:  func_end classify
+
+  48:  func_begin main, 0
+  49:      sum = 0
+  50:      evens = 0
+  51:      i = 1
+  52:  L9:
+  53:      t13 = i <= LIMIT
+  54:      ifFalse t13 goto L10
+  55:      sum = sum + i
+  56:      param i
+  57:      t14 = call isEven, 1
+  58:      ifFalse t14 goto L11
+  59:      t14 = verbose
+  60:  L11:
+  61:      ifFalse t14 goto L12
+  62:      evens = evens + 1
+  63:  L12:
+  64:      i = i + 1
+  65:      goto L9
+  66:  L10:
+  67:      countdown = 5
+  68:  L13:
+  69:      t15 = countdown > 0
+  70:      if t15 goto L15
+  71:      t15 = false
+  72:  L15:
+  73:      ifFalse t15 goto L14
+  74:      countdown = countdown - 1
+  75:      goto L13
+  76:  L14:
+  77:      param sum
+  78:      param LIMIT
+  79:      avg = call average, 2
+  80:      t16 = avg * rate
+  81:      t17 = (float) sum
+  82:      scaled = t16 + t17
+  83:      truncated = (int) scaled
+  84:      t18 = truncated % 100
+  85:      param t18
+  86:      grade = call classify, 1
+  87:      t19 = sum < 0
+  88:      t20 = ! t19
+  89:      ifFalse t20 goto L16
+  90:      t20 = grade != 'F'
+  91:  L16:
+  92:      ok = t20
+  93:      ifFalse ok goto L17
+  94:      param 5
+  95:      t21 = call factorial, 1
+  96:      t22 = evens * 2
+  97:      t23 = t22 / 3
+  98:      sum = t21 - t23
+  99:      goto L18
+ 100:  L17:
+ 101:      sum = - 1
+ 102:  L18:
+ 103:      return sum
+ 104:  func_end main
+
+Quadruple representation:
+
++------+------------+------------+------------+------------+
+| #    | op         | arg1       | arg2       | result     |
++------+------------+------------+------------+------------+
+| 0    | =          | 10         |            | LIMIT      |
+| 1    | =          | 2.5        |            | rate       |
+| 2    | =          | 'A'        |            | grade      |
+| 3    | =          | true       |            | verbose    |
+| 4    | func_begin | factorial  | 1          |            |
+| 5    | <=         | n          | 1          | t1         |
+| 6    | ifFalse    | t1         |            | L1         |
+| 7    | return     | 1          |            |            |
+| 8    | label      |            |            | L1         |
+| 9    | -          | n          | 1          | t2         |
+| 10   | param      | t2         |            |            |
+| 11   | call       | factorial  | 1          | t3         |
+| 12   | *          | n          | t3         | t4         |
+| 13   | return     | t4         |            |            |
+| 14   | func_end   | factorial  |            |            |
+| 15   | func_begin | average    | 2          |            |
+| 16   | =          | 0.0        |            | result     |
+| 17   | !=         | count      | 0          | t5         |
+| 18   | ifFalse    | t5         |            | L2         |
+| 19   | cast       | total      | float      | t6         |
+| 20   | cast       | count      | float      | t7         |
+| 21   | /          | t6         | t7         | result     |
+| 22   | label      |            |            | L2         |
+| 23   | return     | result     |            |            |
+| 24   | func_end   | average    |            |            |
+| 25   | func_begin | isEven     | 1          |            |
+| 26   | %          | x          | 2          | t8         |
+| 27   | ==         | t8         | 0          | t9         |
+| 28   | return     | t9         |            |            |
+| 29   | func_end   | isEven     |            |            |
+| 30   | func_begin | classify   | 1          |            |
+| 31   | >=         | score      | 90         | t10        |
+| 32   | ifFalse    | t10        |            | L3         |
+| 33   | return     | 'A'        |            |            |
+| 34   | label      |            |            | L3         |
+| 35   | >=         | score      | 75         | t11        |
+| 36   | ifFalse    | t11        |            | L5         |
+| 37   | return     | 'B'        |            |            |
+| 38   | label      |            |            | L5         |
+| 39   | >=         | score      | 50         | t12        |
+| 40   | ifFalse    | t12        |            | L7         |
+| 41   | return     | 'C'        |            |            |
+| 42   | label      |            |            | L7         |
+| 43   | return     | 'F'        |            |            |
+| 44   | label      |            |            | L8         |
+| 45   | label      |            |            | L6         |
+| 46   | label      |            |            | L4         |
+| 47   | func_end   | classify   |            |            |
+| 48   | func_begin | main       | 0          |            |
+| 49   | =          | 0          |            | sum        |
+| 50   | =          | 0          |            | evens      |
+| 51   | =          | 1          |            | i          |
+| 52   | label      |            |            | L9         |
+| 53   | <=         | i          | LIMIT      | t13        |
+| 54   | ifFalse    | t13        |            | L10        |
+| 55   | +          | sum        | i          | sum        |
+| 56   | param      | i          |            |            |
+| 57   | call       | isEven     | 1          | t14        |
+| 58   | ifFalse    | t14        |            | L11        |
+| 59   | =          | verbose    |            | t14        |
+| 60   | label      |            |            | L11        |
+| 61   | ifFalse    | t14        |            | L12        |
+| 62   | +          | evens      | 1          | evens      |
+| 63   | label      |            |            | L12        |
+| 64   | +          | i          | 1          | i          |
+| 65   | goto       |            |            | L9         |
+| 66   | label      |            |            | L10        |
+| 67   | =          | 5          |            | countdown  |
+| 68   | label      |            |            | L13        |
+| 69   | >          | countdown  | 0          | t15        |
+| 70   | if         | t15        |            | L15        |
+| 71   | =          | false      |            | t15        |
+| 72   | label      |            |            | L15        |
+| 73   | ifFalse    | t15        |            | L14        |
+| 74   | -          | countdown  | 1          | countdown  |
+| 75   | goto       |            |            | L13        |
+| 76   | label      |            |            | L14        |
+| 77   | param      | sum        |            |            |
+| 78   | param      | LIMIT      |            |            |
+| 79   | call       | average    | 2          | avg        |
+| 80   | *          | avg        | rate       | t16        |
+| 81   | cast       | sum        | float      | t17        |
+| 82   | +          | t16        | t17        | scaled     |
+| 83   | cast       | scaled     | int        | truncated  |
+| 84   | %          | truncated  | 100        | t18        |
+| 85   | param      | t18        |            |            |
+| 86   | call       | classify   | 1          | grade      |
+| 87   | <          | sum        | 0          | t19        |
+| 88   | not        | t19        |            | t20        |
+| 89   | ifFalse    | t20        |            | L16        |
+| 90   | !=         | grade      | 'F'        | t20        |
+| 91   | label      |            |            | L16        |
+| 92   | =          | t20        |            | ok         |
+| 93   | ifFalse    | ok         |            | L17        |
+| 94   | param      | 5          |            |            |
+| 95   | call       | factorial  | 1          | t21        |
+| 96   | *          | evens      | 2          | t22        |
+| 97   | /          | t22        | 3          | t23        |
+| 98   | -          | t21        | t23        | sum        |
+| 99   | goto       |            |            | L18        |
+| 100  | label      |            |            | L17        |
+| 101  | uminus     | 1          |            | sum        |
+| 102  | label      |            |            | L18        |
+| 103  | return     | sum        |            |            |
+| 104  | func_end   | main       |            |            |
++------+------------+------------+------------+------------+

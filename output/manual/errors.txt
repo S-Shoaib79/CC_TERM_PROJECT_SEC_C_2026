@@ -1,0 +1,3 @@
+Lexical error (line 2): malformed number '1.2.3'
+
+1 error(s), 0 warning(s)  [semantic analysis skipped because of earlier errors]

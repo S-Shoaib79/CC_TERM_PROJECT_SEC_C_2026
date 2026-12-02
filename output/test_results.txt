@@ -1,0 +1,96 @@
+SmartLang front-end test suite
+
+== Lexical analyzer ==
+  [PASS] classifies keywords, identifiers, operators, literals, delimiters
+  [PASS] recognises two-character operators (maximal munch)
+  [PASS] skips comments and counts lines inside them
+  [PASS] invalid character '@' with line number
+  [PASS] invalid character '#'
+  [PASS] identifier starting with a digit
+  [PASS] malformed float 1.2.3
+  [PASS] malformed float with no fraction digits
+  [PASS] integer literal out of range
+  [PASS] char literal with two characters
+  [PASS] empty char literal
+  [PASS] invalid escape sequence
+  [PASS] single '&' suggests '&&'
+  [PASS] string literals are rejected
+  [PASS] identifier longer than 31 characters
+  [PASS] unterminated block comment
+  [PASS] reports every invalid token in one run (3 errors)
+
+== Syntax analyzer ==
+  [PASS] builds FunctionDecl / ParamList / if-else-if-else chain
+  [PASS] operator precedence: 1 + 2 * 3 parses as 1 + (2 * 3)
+  [PASS] left associativity: 10 - 4 - 3 parses as (10 - 4) - 3
+  [PASS] logical precedence: && binds tighter than ||
+  [PASS] for loop with declaration, condition and increment
+  [PASS] while loop
+  [PASS] missing semicolon (reported on the statement's line)
+  [PASS] missing closing parenthesis
+  [PASS] missing operand
+  [PASS] else without if
+  [PASS] missing closing brace at end of file
+  [PASS] keyword used as identifier
+  [PASS] nested function declaration
+  [PASS] statement body must be a block
+  [PASS] error recovery: four separate errors reported in one run
+  [PASS] recovers inside an if condition and still parses the body
+
+== Semantic analyzer ==
+  [PASS] undeclared identifier
+  [PASS] redeclaration in the same scope
+  [PASS] shadowing in an inner scope is allowed
+  [PASS] local redeclaring a parameter
+  [PASS] variable used outside its block
+  [PASS] for-loop variable not visible after the loop
+  [PASS] float assigned to int without cast
+  [PASS] explicit cast float -> int is accepted
+  [PASS] int widens to float implicitly
+  [PASS] bool assigned to int
+  [PASS] arithmetic on bool
+  [PASS] modulo needs int operands
+  [PASS] && needs bool operands
+  [PASS] comparing bool with int
+  [PASS] ! needs a bool operand
+  [PASS] invalid cast bool -> int
+  [PASS] if condition must be bool
+  [PASS] while condition must be bool
+  [PASS] return type mismatch
+  [PASS] return float from int function
+  [PASS] return without a value
+  [PASS] function must end with return
+  [PASS] if/else where both branches return counts as ending on return
+  [PASS] wrong number of arguments
+  [PASS] wrong argument type
+  [PASS] call to undeclared function
+  [PASS] calling a variable
+  [PASS] function used as a value
+  [PASS] function redefinition
+  [PASS] assignment to a constant
+  [PASS] constant without initializer
+  [PASS] call before definition and recursion
+  [PASS] use before initialization (warning)
+  [PASS] unused variable (warning)
+  [PASS] division by zero (warning)
+  [PASS] annotates expression types (int + float -> float)
+
+== Intermediate code (three-address code) ==
+  [PASS] arithmetic expression uses temporaries
+  [PASS] if / else
+  [PASS] while loop
+  [PASS] for loop
+  [PASS] short-circuit &&
+  [PASS] short-circuit ||
+  [PASS] function call with parameters
+  [PASS] implicit int -> float conversion
+  [PASS] explicit cast and unary minus
+  [PASS] temporaries never clash with a user variable named t1
+
+== Example programs ==
+  [PASS] 01_valid_program.sl -> 0 lexical, 0 syntax, 0 semantic errors
+  [PASS] 02_lexical_errors.sl -> 9 lexical, 2 syntax, 0 semantic errors
+  [PASS] 03_syntax_errors.sl -> 0 lexical, 7 syntax, 0 semantic errors
+  [PASS] 04_semantic_errors.sl -> 0 lexical, 0 syntax, 20 semantic errors
+
+83 passed, 0 failed

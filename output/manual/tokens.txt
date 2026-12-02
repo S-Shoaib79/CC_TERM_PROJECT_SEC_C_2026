@@ -1,0 +1,22 @@
++------+------+-----+-------------+----------------+----------------------+
+| #    | Line | Col | Category    | Token type     | Lexeme               |
++------+------+-----+-------------+----------------+----------------------+
+| 1    | 1    | 1   | Keyword     | KEYWORD        | int                  |
+| 2    | 1    | 5   | Identifier  | IDENTIFIER     | main                 |
+| 3    | 1    | 9   | Delimiter   | DELIMITER      | (                    |
+| 4    | 1    | 10  | Delimiter   | DELIMITER      | )                    |
+| 5    | 1    | 12  | Delimiter   | DELIMITER      | {                    |
+| 6    | 2    | 5   | Keyword     | KEYWORD        | float                |
+| 7    | 2    | 11  | Identifier  | IDENTIFIER     | f                    |
+| 8    | 2    | 13  | Operator    | OPERATOR       | =                    |
+| 9    | 2    | 15  | Literal     | FLOAT_LITERAL  | 1.2.3                |
+| 10   | 2    | 20  | Delimiter   | DELIMITER      | ;                    |
+| 11   | 3    | 5   | Keyword     | KEYWORD        | return               |
+| 12   | 3    | 12  | Literal     | INT_LITERAL    | 0                    |
+| 13   | 3    | 13  | Delimiter   | DELIMITER      | ;                    |
+| 14   | 4    | 1   | Delimiter   | DELIMITER      | }                    |
++------+------+-----+-------------+----------------+----------------------+
+Total tokens: 14
+
+Invalid tokens:
+  Lexical error (line 2): malformed number '1.2.3'

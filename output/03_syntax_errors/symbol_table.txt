@@ -1,0 +1,1 @@
+Skipped: semantic analysis needs a program without lexical/syntax errors.

@@ -1,0 +1,9 @@
+Syntax error (line 5): expected ';' after variable declaration, found 'return'
+Syntax error (line 11): expected ')' to close the parenthesised expression, found ';'
+Syntax error (line 13): expected an expression, found ')'
+Syntax error (line 18): expected an expression, found ';'
+Syntax error (line 21): expected ';' after the for-loop condition, found 'i'
+Syntax error (line 25): 'else' without a matching 'if'
+Syntax error (line 29): expected an identifier after type 'int', found '='
+
+7 error(s), 0 warning(s)  [semantic analysis skipped because of earlier errors]

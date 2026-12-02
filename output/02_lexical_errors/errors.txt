@@ -1,0 +1,13 @@
+Lexical error (line 5): invalid token '2ndValue': identifiers cannot start with a digit
+Lexical error (line 6): malformed number '12.5.3'
+Lexical error (line 7): invalid token '@'
+Syntax error (line 7): expected ';' after variable declaration, found '2'
+Lexical error (line 8): character literal 'ab' must contain exactly one character
+Lexical error (line 9): empty character literal ''
+Lexical error (line 10): integer literal '99999999999' is out of range (maximum is 2147483647)
+Lexical error (line 11): invalid token '&' (did you mean '&&'?)
+Syntax error (line 11): expected ';' after variable declaration, found 'true'
+Lexical error (line 12): identifier 'veryLongIdentifierNameThatIsWayTooLong' is longer than 31 characters
+Lexical error (line 13): invalid token '$'
+
+11 error(s), 0 warning(s)  [semantic analysis skipped because of earlier errors]

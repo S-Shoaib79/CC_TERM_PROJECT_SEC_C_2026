@@ -1,0 +1,11 @@
+Program
+`-- FunctionDecl [int main]  (line 1)
+    |-- ParamList  (line 1)
+    `-- Block  (line 1)
+        |-- VarDecl [float]  (line 2)
+        |   `-- Declarator [f]  (line 2)
+        |       `-- FloatLiteral [1.2.3]  (line 2)
+        `-- Return  (line 3)
+            `-- IntLiteral [0]  (line 3)
+
+No syntax errors.

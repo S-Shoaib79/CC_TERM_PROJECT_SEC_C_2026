@@ -1,0 +1,79 @@
++------+------+-----+-------------+----------------+----------------------+
+| #    | Line | Col | Category    | Token type     | Lexeme               |
++------+------+-----+-------------+----------------+----------------------+
+| 1    | 3    | 1   | Keyword     | KEYWORD        | int                  |
+| 2    | 3    | 5   | Identifier  | IDENTIFIER     | main                 |
+| 3    | 3    | 9   | Delimiter   | DELIMITER      | (                    |
+| 4    | 3    | 10  | Delimiter   | DELIMITER      | )                    |
+| 5    | 3    | 12  | Delimiter   | DELIMITER      | {                    |
+| 6    | 4    | 5   | Keyword     | KEYWORD        | int                  |
+| 7    | 4    | 9   | Identifier  | IDENTIFIER     | count                |
+| 8    | 4    | 15  | Operator    | OPERATOR       | =                    |
+| 9    | 4    | 17  | Literal     | INT_LITERAL    | 10                   |
+| 10   | 4    | 19  | Delimiter   | DELIMITER      | ;                    |
+| 11   | 5    | 5   | Keyword     | KEYWORD        | int                  |
+| 12   | 5    | 9   | Identifier  | IDENTIFIER     | 2ndValue             |
+| 13   | 5    | 18  | Operator    | OPERATOR       | =                    |
+| 14   | 5    | 20  | Literal     | INT_LITERAL    | 5                    |
+| 15   | 5    | 21  | Delimiter   | DELIMITER      | ;                    |
+| 16   | 6    | 5   | Keyword     | KEYWORD        | float                |
+| 17   | 6    | 11  | Identifier  | IDENTIFIER     | price                |
+| 18   | 6    | 17  | Operator    | OPERATOR       | =                    |
+| 19   | 6    | 19  | Literal     | FLOAT_LITERAL  | 12.5.3               |
+| 20   | 6    | 25  | Delimiter   | DELIMITER      | ;                    |
+| 21   | 7    | 5   | Keyword     | KEYWORD        | int                  |
+| 22   | 7    | 9   | Identifier  | IDENTIFIER     | total                |
+| 23   | 7    | 15  | Operator    | OPERATOR       | =                    |
+| 24   | 7    | 17  | Identifier  | IDENTIFIER     | count                |
+| 25   | 7    | 25  | Literal     | INT_LITERAL    | 2                    |
+| 26   | 7    | 26  | Delimiter   | DELIMITER      | ;                    |
+| 27   | 8    | 5   | Keyword     | KEYWORD        | char                 |
+| 28   | 8    | 10  | Identifier  | IDENTIFIER     | c                    |
+| 29   | 8    | 12  | Operator    | OPERATOR       | =                    |
+| 30   | 8    | 14  | Literal     | CHAR_LITERAL   | '?'                  |
+| 31   | 8    | 18  | Delimiter   | DELIMITER      | ;                    |
+| 32   | 9    | 5   | Keyword     | KEYWORD        | char                 |
+| 33   | 9    | 10  | Identifier  | IDENTIFIER     | empty                |
+| 34   | 9    | 16  | Operator    | OPERATOR       | =                    |
+| 35   | 9    | 18  | Literal     | CHAR_LITERAL   | ' '                  |
+| 36   | 9    | 20  | Delimiter   | DELIMITER      | ;                    |
+| 37   | 10   | 5   | Keyword     | KEYWORD        | int                  |
+| 38   | 10   | 9   | Identifier  | IDENTIFIER     | big                  |
+| 39   | 10   | 13  | Operator    | OPERATOR       | =                    |
+| 40   | 10   | 15  | Literal     | INT_LITERAL    | 99999999999          |
+| 41   | 10   | 26  | Delimiter   | DELIMITER      | ;                    |
+| 42   | 11   | 5   | Keyword     | KEYWORD        | bool                 |
+| 43   | 11   | 10  | Identifier  | IDENTIFIER     | flag                 |
+| 44   | 11   | 15  | Operator    | OPERATOR       | =                    |
+| 45   | 11   | 17  | Identifier  | IDENTIFIER     | count                |
+| 46   | 11   | 23  | Operator    | OPERATOR       | >                    |
+| 47   | 11   | 25  | Literal     | INT_LITERAL    | 5                    |
+| 48   | 11   | 29  | Keyword     | KEYWORD        | true                 |
+| 49   | 11   | 33  | Delimiter   | DELIMITER      | ;                    |
+| 50   | 12   | 5   | Keyword     | KEYWORD        | int                  |
+| 51   | 12   | 9   | Identifier  | IDENTIFIER     | veryLongIdentifierNameThatIsWayTooLong|
+| 52   | 12   | 48  | Operator    | OPERATOR       | =                    |
+| 53   | 12   | 50  | Literal     | INT_LITERAL    | 1                    |
+| 54   | 12   | 51  | Delimiter   | DELIMITER      | ;                    |
+| 55   | 13   | 5   | Keyword     | KEYWORD        | int                  |
+| 56   | 13   | 9   | Identifier  | IDENTIFIER     | money                |
+| 57   | 13   | 15  | Operator    | OPERATOR       | =                    |
+| 58   | 13   | 18  | Literal     | INT_LITERAL    | 50                   |
+| 59   | 13   | 20  | Delimiter   | DELIMITER      | ;                    |
+| 60   | 14   | 5   | Keyword     | KEYWORD        | return               |
+| 61   | 14   | 12  | Identifier  | IDENTIFIER     | count                |
+| 62   | 14   | 17  | Delimiter   | DELIMITER      | ;                    |
+| 63   | 15   | 1   | Delimiter   | DELIMITER      | }                    |
++------+------+-----+-------------+----------------+----------------------+
+Total tokens: 63
+
+Invalid tokens:
+  Lexical error (line 5): invalid token '2ndValue': identifiers cannot start with a digit
+  Lexical error (line 6): malformed number '12.5.3'
+  Lexical error (line 7): invalid token '@'
+  Lexical error (line 8): character literal 'ab' must contain exactly one character
+  Lexical error (line 9): empty character literal ''
+  Lexical error (line 10): integer literal '99999999999' is out of range (maximum is 2147483647)
+  Lexical error (line 11): invalid token '&' (did you mean '&&'?)
+  Lexical error (line 12): identifier 'veryLongIdentifierNameThatIsWayTooLong' is longer than 31 characters
+  Lexical error (line 13): invalid token '$'

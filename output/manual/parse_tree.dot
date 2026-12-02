@@ -1,0 +1,20 @@
+digraph ParseTree {
+  node [shape=box, fontname="Times New Roman"];
+  n0 [label="Program"];
+  n1 [label="FunctionDecl [int main]"];
+  n2 [label="ParamList"];
+  n1 -> n2;
+  n3 [label="Block"];
+  n4 [label="VarDecl [float]"];
+  n5 [label="Declarator [f]"];
+  n6 [label="FloatLiteral [1.2.3]"];
+  n5 -> n6;
+  n4 -> n5;
+  n3 -> n4;
+  n7 [label="Return"];
+  n8 [label="IntLiteral [0]"];
+  n7 -> n8;
+  n3 -> n7;
+  n1 -> n3;
+  n0 -> n1;
+}

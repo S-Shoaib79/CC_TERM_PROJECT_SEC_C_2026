@@ -1,0 +1,51 @@
+Program
+|-- FunctionDecl [int add]  (line 4)
+|   |-- ParamList  (line 4)
+|   |   |-- Param [int a]  (line 4)
+|   |   `-- Param [int b]  (line 4)
+|   `-- Block  (line 4)
+|       `-- Return  (line 6)
+|           `-- Identifier [c]  (line 6)
+`-- FunctionDecl [int main]  (line 9)
+    |-- ParamList  (line 9)
+    `-- Block  (line 9)
+        |-- VarDecl [int]  (line 10)
+        |   `-- Declarator [x]  (line 10)
+        |       `-- IntLiteral [5]  (line 10)
+        |-- If  (line 13)
+        |   |-- BoolLiteral [true]  (line 13)
+        |   `-- Block  (line 13)
+        |       `-- Assign [x]  (line 14)
+        |           `-- IntLiteral [1]  (line 14)
+        |-- While  (line 17)
+        |   |-- BinaryExpr [<]  (line 17)
+        |   |   |-- Identifier [x]  (line 17)
+        |   |   `-- IntLiteral [10]  (line 17)
+        |   `-- Block  (line 17)
+        |-- For  (line 21)
+        |   |-- VarDecl [int]  (line 21)
+        |   |   `-- Declarator [i]  (line 21)
+        |   |       `-- IntLiteral [0]  (line 21)
+        |   |-- BinaryExpr [<]  (line 21)
+        |   |   |-- Identifier [i]  (line 21)
+        |   |   `-- IntLiteral [5]  (line 21)
+        |   |-- Empty  (line 21)
+        |   `-- Block  (line 21)
+        |       `-- Assign [y]  (line 22)
+        |           `-- BinaryExpr [+]  (line 22)
+        |               |-- Identifier [y]  (line 22)
+        |               `-- Identifier [i]  (line 22)
+        |-- Block  (line 25)
+        |   `-- Assign [y]  (line 26)
+        |       `-- IntLiteral [0]  (line 26)
+        `-- Return  (line 30)
+            `-- Identifier [x]  (line 30)
+
+Syntax errors (the tree above is the part that was recovered):
+  Syntax error (line 5): expected ';' after variable declaration, found 'return'
+  Syntax error (line 11): expected ')' to close the parenthesised expression, found ';'
+  Syntax error (line 13): expected an expression, found ')'
+  Syntax error (line 18): expected an expression, found ';'
+  Syntax error (line 21): expected ';' after the for-loop condition, found 'i'
+  Syntax error (line 25): 'else' without a matching 'if'
+  Syntax error (line 29): expected an identifier after type 'int', found '='

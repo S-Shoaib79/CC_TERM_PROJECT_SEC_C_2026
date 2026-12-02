@@ -1,0 +1,1 @@
+Skipped: intermediate code is generated only for error-free programs.

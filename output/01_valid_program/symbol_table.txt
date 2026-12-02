@@ -1,0 +1,95 @@
+Scope #0: global  (level 0)
++----------------------+------------+--------+------+------------------------------+
+| Name                 | Kind       | Type   | Line | Details                      |
++----------------------+------------+--------+------+------------------------------+
+| factorial            | function   | int    | 9    | params: (int)                |
+| average              | function   | float  | 16   | params: (int, int)           |
+| isEven               | function   | bool   | 24   | params: (int)                |
+| classify             | function   | char   | 28   | params: (int)                |
+| main                 | function   | int    | 40   | params: ()                   |
+| LIMIT                | constant   | int    | 3    | initialized                  |
+| rate                 | variable   | float  | 4    | initialized                  |
+| grade                | variable   | char   | 5    | initialized                  |
+| verbose              | variable   | bool   | 6    | initialized                  |
++----------------------+------------+--------+------+------------------------------+
+
+Scope #1: function factorial  (level 1, parent: #0 global)
++----------------------+------------+--------+------+------------------------------+
+| Name                 | Kind       | Type   | Line | Details                      |
++----------------------+------------+--------+------+------------------------------+
+| n                    | parameter  | int    | 9    | initialized                  |
++----------------------+------------+--------+------+------------------------------+
+
+Scope #2: if-block (line 10)  (level 2, parent: #1 function factorial)
+  (no symbols)
+
+Scope #3: function average  (level 1, parent: #0 global)
++----------------------+------------+--------+------+------------------------------+
+| Name                 | Kind       | Type   | Line | Details                      |
++----------------------+------------+--------+------+------------------------------+
+| total                | parameter  | int    | 16   | initialized                  |
+| count                | parameter  | int    | 16   | initialized                  |
+| result               | variable   | float  | 17   | initialized                  |
++----------------------+------------+--------+------+------------------------------+
+
+Scope #4: if-block (line 18)  (level 2, parent: #3 function average)
+  (no symbols)
+
+Scope #5: function isEven  (level 1, parent: #0 global)
++----------------------+------------+--------+------+------------------------------+
+| Name                 | Kind       | Type   | Line | Details                      |
++----------------------+------------+--------+------+------------------------------+
+| x                    | parameter  | int    | 24   | initialized                  |
++----------------------+------------+--------+------+------------------------------+
+
+Scope #6: function classify  (level 1, parent: #0 global)
++----------------------+------------+--------+------+------------------------------+
+| Name                 | Kind       | Type   | Line | Details                      |
++----------------------+------------+--------+------+------------------------------+
+| score                | parameter  | int    | 28   | initialized                  |
++----------------------+------------+--------+------+------------------------------+
+
+Scope #7: if-block (line 29)  (level 2, parent: #6 function classify)
+  (no symbols)
+
+Scope #8: if-block (line 31)  (level 2, parent: #6 function classify)
+  (no symbols)
+
+Scope #9: if-block (line 33)  (level 2, parent: #6 function classify)
+  (no symbols)
+
+Scope #10: else-block (line 35)  (level 2, parent: #6 function classify)
+  (no symbols)
+
+Scope #11: function main  (level 1, parent: #0 global)
++----------------------+------------+--------+------+------------------------------+
+| Name                 | Kind       | Type   | Line | Details                      |
++----------------------+------------+--------+------+------------------------------+
+| sum                  | variable   | int    | 41   | initialized                  |
+| evens                | variable   | int    | 42   | initialized                  |
+| i                    | variable   | int    | 43   | initialized                  |
+| countdown            | variable   | int    | 52   | initialized                  |
+| avg                  | variable   | float  | 57   | initialized                  |
+| scaled               | variable   | float  | 58   | initialized                  |
+| truncated            | variable   | int    | 59   | initialized                  |
+| ok                   | variable   | bool   | 62   | initialized                  |
++----------------------+------------+--------+------+------------------------------+
+
+Scope #12: for-header (line 45)  (level 2, parent: #11 function main)
+  (no symbols)
+
+Scope #13: for-body (line 45)  (level 3, parent: #12 for-header (line 45))
+  (no symbols)
+
+Scope #14: if-block (line 47)  (level 4, parent: #13 for-body (line 45))
+  (no symbols)
+
+Scope #15: while-body (line 53)  (level 2, parent: #11 function main)
+  (no symbols)
+
+Scope #16: if-block (line 63)  (level 2, parent: #11 function main)
+  (no symbols)
+
+Scope #17: else-block (line 65)  (level 2, parent: #11 function main)
+  (no symbols)
+
